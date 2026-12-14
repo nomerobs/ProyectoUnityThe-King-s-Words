@@ -1,32 +1,34 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 
 public class MainCamera : MonoBehaviour
 {
-    public Rigidbody RB; 
-    private InputSystem_Actions input;
-    float sensibility = 10;
-    internal static UnityEngine.Camera main;
+    public Rigidbody personajeRigidbody;
+
+    public float sensibilidadRaton = 10f;
+
+    private InputSystem_Actions accionesInput;
 
     private void Awake()
     {
-        input = new InputSystem_Actions();
-        input.Enable();
+        accionesInput = new InputSystem_Actions();
+        accionesInput.Enable();
     }
-    void Update()
+
+    private void LateUpdate()
     {
-        transform.position = RB.transform.position;
+        // Seguir la posición del personaje sin heredar su rotación
+        transform.position = personajeRigidbody.position
+                           - new Vector3(0, -1, 1);
 
-        float mouseX = Mouse.current.delta.x.ReadValue();
-        float mouseY = -Mouse.current.delta.y.ReadValue();
+        // Obtener el movimiento del ratón
+        float movimientoHorizontalRaton = Mouse.current.delta.x.ReadValue();
+        float movimientoVerticalRaton = -Mouse.current.delta.y.ReadValue();
 
-
-        transform.localEulerAngles += new Vector3(mouseY, mouseX, 0) * sensibility * Time.deltaTime;
-
-        Vector3 rotation = transform.localEulerAngles;
-
-
-        transform.localEulerAngles = rotation;
+        // Aplicar la rotación al Pivot
+        transform.localEulerAngles +=
+            new Vector3(movimientoVerticalRaton, movimientoHorizontalRaton, 0)
+            * sensibilidadRaton * Time.deltaTime;
     }
 }

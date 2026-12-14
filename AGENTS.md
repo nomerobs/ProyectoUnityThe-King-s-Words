@@ -1,8 +1,8 @@
 <!-- UNITY CODE ASSIST INSTRUCTIONS START -->
 - Project name: ProyectoUnityThe-King-s-Words
-- Unity version: Unity 6000.0.58f2
+- Unity version: Unity 6000.4.9f1
 - Active game object:
-  - Name: Capsule
+  - Name: GameManager
   - Tag: Untagged
-  - Layer: RatLayer
+  - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->

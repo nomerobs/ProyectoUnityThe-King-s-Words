@@ -4,7 +4,8 @@ public class PlayerMovment : MonoBehaviour
 {
     private InputSystem_Actions input;
     private Rigidbody rb;
-
+    private GameManager gameManager;
+    public GameObject PauseMenu;
     public float maxSpeed = 6f;
     public float reverseMultiplier = 0.5f;
     public float acceleration = 30f;
@@ -13,8 +14,10 @@ public class PlayerMovment : MonoBehaviour
 
     private Vector2 dir;
 
+    [System.Obsolete]
     private void Awake()
     {
+        gameManager = FindFirstObjectByType<GameManager>();
         rb = GetComponent<Rigidbody>();
 
         input = new InputSystem_Actions();
@@ -24,6 +27,11 @@ public class PlayerMovment : MonoBehaviour
     private void Update()
     {
         dir = input.Player.Move.ReadValue<Vector2>();
+        if (input.Player.Pause.IsPressed())
+        {
+            gameManager.minigame();
+            PauseMenu.SetActive(true);
+        }
     }
 
     private void FixedUpdate()

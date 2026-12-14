@@ -13,11 +13,6 @@ public class LetterCatch : MonoBehaviour
         input = new InputSystem_Actions();
         input.Enable();
     }
-    private void OnTriggerEnter(Collider other)
-    {
-        
-
-    }
     private void OnTriggerStay(Collider other)
     {
         if (input.Player.Attack.IsPressed())
