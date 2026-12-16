@@ -1,8 +1,10 @@
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 
 public class MenuFunctions : MonoBehaviour
 {
     private GameManager gameManager;
+    public GameObject OptionsMenu;
     private void Awake()
     {
         gameManager = GetComponent<GameManager>();
@@ -14,9 +16,15 @@ public class MenuFunctions : MonoBehaviour
         UnityEditor.EditorApplication.isPlaying = false;
         #endif
     }
-    public void Options()
+    public void OptionsIn()
     {
-
+        gameManager.Menu();
+        OptionsMenu.SetActive(true);
+    }
+    public void OptionsOut()
+    {
+        gameManager.Menu();
+        OptionsMenu.SetActive(false);
     }
     public void Cambio(string Escena)
     {

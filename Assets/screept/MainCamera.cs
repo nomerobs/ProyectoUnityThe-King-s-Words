@@ -20,7 +20,7 @@ public class MainCamera : MonoBehaviour
     {
         // Seguir la posición del personaje sin heredar su rotación
         transform.position = personajeRigidbody.position
-                           - new Vector3(0, -1, 1);
+                           - new Vector3(0, -1, 0);
 
         // Obtener el movimiento del ratón
         float movimientoHorizontalRaton = Mouse.current.delta.x.ReadValue();

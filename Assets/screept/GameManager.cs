@@ -10,7 +10,6 @@ public class GameManager : MonoBehaviour
     {
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
-        Cursor.SetCursor(null, Vector2.zero, CursorMode.ForceSoftware);
     }
 
 
@@ -36,10 +35,10 @@ public class GameManager : MonoBehaviour
     }
     public void Menu()
     {
+        Cursor.SetCursor(null, Vector2.zero, CursorMode.ForceSoftware);
         Time.timeScale = 0f;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
-        Cursor.SetCursor(null, Vector2.zero, CursorMode.ForceSoftware);
     }
     public void GameMain()
     {

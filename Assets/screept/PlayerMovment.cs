@@ -6,6 +6,11 @@ public class PlayerMovment : MonoBehaviour
     private Rigidbody rb;
     private GameManager gameManager;
     public GameObject PauseMenu;
+
+    private bool grounded = true;
+    private bool paused = false;
+
+    public float jumpForce = 6f;
     public float maxSpeed = 6f;
     public float reverseMultiplier = 0.5f;
     public float acceleration = 30f;
@@ -27,10 +32,25 @@ public class PlayerMovment : MonoBehaviour
     private void Update()
     {
         dir = input.Player.Move.ReadValue<Vector2>();
-        if (input.Player.Pause.IsPressed())
+        if (input.Player.Pause.WasPressedThisFrame())
         {
-            gameManager.minigame();
-            PauseMenu.SetActive(true);
+            
+            if (paused)
+            {
+                gameManager.GameMain();
+                PauseMenu.SetActive(false);
+                paused = false;
+            }
+            else
+            {
+                gameManager.Menu();
+                PauseMenu.SetActive(true);
+                paused = true;
+            }
+        }
+        if (input.Player.Jump.WasPressedThisFrame() && grounded)
+        {
+            rb.AddForce(0,200 * jumpForce,0);
         }
     }
 
