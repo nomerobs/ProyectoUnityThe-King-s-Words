@@ -48,6 +48,8 @@ public class PlayerMovment : MonoBehaviour
                 paused = true;
             }
         }
+        grounded = Physics.Raycast(transform.position, Vector3.down, 0.7f);
+
         if (input.Player.Jump.WasPressedThisFrame() && grounded)
         {
             rb.AddForce(0,200 * jumpForce,0);
@@ -81,5 +83,9 @@ public class PlayerMovment : MonoBehaviour
     private void OnDestroy()
     {
         input.Disable();
+    }
+    private void OnDisable()
+    {
+            input.Disable();
     }
 }

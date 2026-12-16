@@ -7,7 +7,7 @@ public class MenuFunctions : MonoBehaviour
     public GameObject OptionsMenu;
     private void Awake()
     {
-        gameManager = GetComponent<GameManager>();
+        gameManager = FindFirstObjectByType<GameManager>();
     }
     public void Exit()
     {

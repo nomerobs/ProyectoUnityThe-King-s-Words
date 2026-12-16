@@ -4,12 +4,13 @@ using UnityEngine.SceneManagement;
 public class LetterCatch : MonoBehaviour
 {
     private InputSystem_Actions input;
-    public GameManager manager;
+    private GameManager manager;
     public GameObject MiniGame;
 
     public bool good;
     private void Awake()
     {
+        manager = FindFirstObjectByType<GameManager>();
         input = new InputSystem_Actions();
         input.Enable();
     }
@@ -19,7 +20,6 @@ public class LetterCatch : MonoBehaviour
         {
             manager.minigame();
             MiniGame.SetActive(true);
-
         }
     }
     public void HideActivity()

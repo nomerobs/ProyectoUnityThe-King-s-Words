@@ -14,7 +14,6 @@ public class MouseDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        // Opcional: lógica al empezar a arrastrar
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -26,6 +25,5 @@ public class MouseDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        // Opcional: lógica al soltar
     }
 }
