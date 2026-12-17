@@ -1,5 +1,6 @@
 using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MenuFunctions : MonoBehaviour
 {
@@ -29,5 +30,7 @@ public class MenuFunctions : MonoBehaviour
     public void Cambio(string Escena)
     {
         Debug.Log(Escena);
+        SceneManager.LoadScene(Escena);
+        gameManager.GameMain();
     }
 }

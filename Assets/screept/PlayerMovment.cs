@@ -32,7 +32,11 @@ public class PlayerMovment : MonoBehaviour
         input = new InputSystem_Actions();
         input.Enable();
     }
-
+    void Start()
+    {
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
     private void Update()
     {
         dir = input.Player.Move.ReadValue<Vector2>();

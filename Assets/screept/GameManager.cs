@@ -7,11 +7,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
     private AudioManager audioManager;
     public int[] palabras;
-    void Start()
-    {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
-    }
+    public float sensibilidadRespaldo = 15f;
 
 
     private void Awake()
