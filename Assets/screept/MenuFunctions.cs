@@ -27,6 +27,16 @@ public class MenuFunctions : MonoBehaviour
         gameManager.Menu();
         OptionsMenu.SetActive(false);
     }
+    public void CreditsIn(GameObject credits)
+    {
+        gameManager.Menu();
+        credits.SetActive(true);
+    }
+    public void CreditsOut(GameObject credits)
+    {
+        gameManager.Menu();
+        credits.SetActive(false);
+    }
     public void Cambio(string Escena)
     {
         Debug.Log(Escena);
