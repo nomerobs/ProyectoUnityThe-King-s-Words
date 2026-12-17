@@ -19,4 +19,5 @@ public class SensibilitySlider : MonoBehaviour
     void ActualizarValor(float nuevoValor)
     {
         sensibility.sensibilidadRaton = nuevoValor;
-    }}
+    }
+}

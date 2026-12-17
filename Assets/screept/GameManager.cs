@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public Texture2D cursorNormal;
     public static GameManager Instance;
+    private AudioManager audioManager;
     public int[] palabras;
     void Start()
     {
@@ -25,6 +26,8 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        audioManager = GetComponent<AudioManager>();
     }
     public void minigame()
     {
@@ -32,6 +35,7 @@ public class GameManager : MonoBehaviour
         Cursor.SetCursor(cursorNormal, new Vector2(128, 20), CursorMode.ForceSoftware);
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
+        AudioManager.Instance.StopAllSFX();
     }
     public void Menu()
     {
@@ -39,6 +43,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
+        AudioManager.Instance.StopAllSFX();
     }
     public void GameMain()
     {

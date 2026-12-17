@@ -6,11 +6,13 @@ public class Door : MonoBehaviour
 
     private MeshRenderer meshRenderer;
     private Collider hitbox;
+    
 
     private void Awake()
     {
         meshRenderer = GetComponent<MeshRenderer>();
         hitbox = GetComponent<Collider>();
+
     }
 
     private void Update()

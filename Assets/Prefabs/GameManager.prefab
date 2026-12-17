@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6305011503685935742}
   - component: {fileID: 4116457441869590750}
+  - component: {fileID: 3425944422427240688}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -46,3 +47,65 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cursorNormal: {fileID: 2800000, guid: d36194c43fd8e974f8484faabe85f651, type: 3}
   palabras: 
+--- !u!114 &3425944422427240688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2686169692273513410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72ee2d4cfd155814cbf62adc6f259afc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  mixer: {fileID: 24100000, guid: 84c75e13cdadb0a4c8729bb1659aa9ef, type: 2}
+  musicGroup: {fileID: 7714917449460868276, guid: 84c75e13cdadb0a4c8729bb1659aa9ef, type: 2}
+  sfxGroup: {fileID: 2755982069843310116, guid: 84c75e13cdadb0a4c8729bb1659aa9ef, type: 2}
+  masterParam: Master
+  musicParam: Music
+  sfxParam: SFX
+  sounds:
+  - name: MusicBase
+    clip: {fileID: 8300000, guid: 22e63c473513d534aa458c57b94e1dd3, type: 3}
+    type: 0
+    volume: 0.2
+    pitch: 1
+    loop: 1
+  - name: CloseWoodenDoor
+    clip: {fileID: 8300000, guid: aeafc705db28a2b4eb8f3788311a72df, type: 3}
+    type: 1
+    volume: 0.5
+    pitch: 1
+    loop: 0
+  - name: OpenWoodenDoor
+    clip: {fileID: 8300000, guid: ad4a930189a613542b2664da11541dea, type: 3}
+    type: 1
+    volume: 0.5
+    pitch: 1
+    loop: 0
+  - name: OpenMetalDoor
+    clip: {fileID: 8300000, guid: ab0c2884da49cee43a9575eb9bab2fca, type: 3}
+    type: 1
+    volume: 0.5
+    pitch: 1
+    loop: 0
+  - name: OpenPergamino
+    clip: {fileID: 8300000, guid: 09f6108e65f1ac747982b16b7b90a394, type: 3}
+    type: 1
+    volume: 0.5
+    pitch: 1
+    loop: 0
+  - name: Walking
+    clip: {fileID: 8300000, guid: 0a022d55fe3abcc4cb47e8f792801fdc, type: 3}
+    type: 1
+    volume: 0.1
+    pitch: 2.77
+    loop: 1
+  - name: WalkingGuard
+    clip: {fileID: 8300000, guid: 0a022d55fe3abcc4cb47e8f792801fdc, type: 3}
+    type: 1
+    volume: 0.3
+    pitch: 1
+    loop: 0
+  sfxPoolSize: 10

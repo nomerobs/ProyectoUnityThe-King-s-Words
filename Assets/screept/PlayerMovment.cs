@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerMovment : MonoBehaviour
@@ -5,10 +6,12 @@ public class PlayerMovment : MonoBehaviour
     private InputSystem_Actions input;
     private Rigidbody rb;
     private GameManager gameManager;
+    private AudioManager audioManager;
     public GameObject PauseMenu;
 
     private bool grounded = true;
     private bool paused = false;
+    private bool walking = false; // NUEVO: evita llamar a Play cada frame
 
     public float jumpForce = 6f;
     public float maxSpeed = 6f;
@@ -23,6 +26,7 @@ public class PlayerMovment : MonoBehaviour
     private void Awake()
     {
         gameManager = FindFirstObjectByType<GameManager>();
+        audioManager = FindFirstObjectByType<AudioManager>();
         rb = GetComponent<Rigidbody>();
 
         input = new InputSystem_Actions();
@@ -34,7 +38,7 @@ public class PlayerMovment : MonoBehaviour
         dir = input.Player.Move.ReadValue<Vector2>();
         if (input.Player.Pause.WasPressedThisFrame())
         {
-            
+
             if (paused)
             {
                 gameManager.GameMain();
@@ -52,7 +56,22 @@ public class PlayerMovment : MonoBehaviour
 
         if (input.Player.Jump.WasPressedThisFrame() && grounded)
         {
-            rb.AddForce(0,200 * jumpForce,0);
+            rb.AddForce(0, 200 * jumpForce, 0);
+        }
+
+        // CAMBIADO: el "while" congelaba Unity (bucle infinito dentro de Update).
+        // Ahora se usa "if" y se reproduce una sola vez al empezar a moverse.
+        bool shouldWalk = rb.linearVelocity.magnitude > 0.1f;
+
+        if (shouldWalk && !walking && grounded)
+        {
+            AudioManager.Instance.Play("Walking");
+            walking = true;
+        }
+        else if (!shouldWalk && walking)
+        {
+            AudioManager.Instance.StopAllSFX(); // requiere el metodo Stop en AudioManager
+            walking = false;
         }
     }
 
@@ -78,6 +97,7 @@ public class PlayerMovment : MonoBehaviour
         horizontal = Vector3.MoveTowards(horizontal, targetVelocity, rate * Time.fixedDeltaTime);
 
         rb.linearVelocity = new Vector3(horizontal.x, velocity.y, horizontal.z);
+
     }
 
     private void OnDestroy()
@@ -86,6 +106,6 @@ public class PlayerMovment : MonoBehaviour
     }
     private void OnDisable()
     {
-            input.Disable();
+        input.Disable();
     }
 }
